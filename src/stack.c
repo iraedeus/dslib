@@ -7,13 +7,12 @@
 Stack *stack_create(size_t initial_capacity) {
   Stack *new_stack = malloc(sizeof(Stack));
   if (new_stack == NULL) {
-    free(new_stack);
     return NULL;
   }
 
   new_stack->data = malloc(initial_capacity * sizeof(int));
   if (new_stack->data == NULL) {
-    free(new_stack->data);
+    free(new_stack);
     return NULL;
   }
 
